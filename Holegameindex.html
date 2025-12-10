@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cottagecore Hole Game</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: #ffe6f2; 
+        font-family: "Georgia", serif;
+    }
+
+    #gameCanvas {
+        display: block;
+        margin: auto;
+        background: #fff5f9;
+        border: 6px solid #ffb7d1;
+        box-shadow: 0 0 30px rgba(255, 182, 193, 0.6);
+    }
+
+    /* Confetti */
+    .confetti {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background-color: pink;
+        animation: fall 1s linear forwards;
+    }
+
+    @keyframes fall {
+        0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+        100% { opacity: 0; transform: translateY(150px) rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+
+<canvas id="gameCanvas" width="800" height="600"></canvas>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+let hole = {
+    x: canvas.width / 2,
+    y: canvas.height / 2,
+    size: 40,
+    color: randomColor()
+};
+
+let foods = [];
+let keys = {};
+
+document.addEventListener("keydown", (e) => (keys[e.key] = true));
+document.addEventListener("keyup", (e) => (keys[e.key] = false));
+
+function randomColor() {
+    const pastel = [
+        "#ffb3c6", "#ffd3e8", "#ff9eb5",
+        "#ff7fa8", "#ffc2d1", "#ffa2c9",
+        "#ff99cc", "#ffbbee"
+    ];
+    return pastel[Math.floor(Math.random() * pastel.length)];
+}
+
+function spawnFoods(count = 8) {
+    foods = [];
+    for (let i = 0; i < count; i++) {
+        foods.push({
+            x: Math.random() * (canvas.width - 40) + 20,
+            y: Math.random() * (canvas.height - 40) + 20,
+            size: 20
+        });
+    }
+}
+
+spawnFoods();
+
+function moveHole() {
+    const speed = 4;
+
+    if (keys["ArrowUp"]) hole.y -= speed;
+    if (keys["ArrowDown"]) hole.y += speed;
+    if (keys["ArrowLeft"]) hole.x -= speed;
+    if (keys["ArrowRight"]) hole.x += speed;
+
+    // Boundaries
+    hole.x = Math.max(hole.size, Math.min(canvas.width - hole.size, hole.x));
+    hole.y = Math.max(hole.size, Math.min(canvas.height - hole.size, hole.y));
+}
+
+function eatFoods() {
+    foods = foods.filter(food => {
+        const dist = Math.hypot(hole.x - food.x, hole.y - food.y);
+        if (dist < hole.size) {
+            hole.size += 3; 
+            return false;
+        }
+        return true;
+    });
+
+    if (foods.length === 0) spawnFoods();
+}
+
+function drawHole() {
+    ctx.beginPath();
+    ctx.arc(hole.x, hole.y, hole.size, 0, Math.PI * 2);
+    ctx.fillStyle = hole.color;
+    ctx.fill();
+}
+
+function drawFoods() {
+    ctx.fillStyle = "#d24d79";
+    foods.forEach(food => {
+        ctx.beginPath();
+        ctx.arc(food.x, food.y, food.size, 0, Math.PI * 2);
+        ctx.fill();
+    });
+}
+
+function createConfettiBurst() {
+    for (let i = 0; i < 40; i++) {
+        let piece = document.createElement("div");
+        piece.classList.add("confetti");
+        piece.style.left = hole.x + "px";
+        piece.style.top = hole.y + "px";
+        piece.style.backgroundColor = randomColor();
+        piece.style.transform = `translate(${(Math.random()-0.5)*50}px, ${(Math.random()-0.5)*50}px)`;
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 1000);
+    }
+}
+
+function checkExplosion() {
+    const maxSize = 140;
+
+    if (hole.size >= maxSize) {
+        createConfettiBurst();
+
+        // Reset
+        hole.size = 40;
+        hole.color = randomColor();
+    }
+}
+
+function gameLoop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    moveHole();
+    eatFoods();
+    drawHole();
+    drawFoods();
+    checkExplosion();
+
+    requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
+</script>
+</body>
+</html>

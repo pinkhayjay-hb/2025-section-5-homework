@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cottage Pink: Styling High Heels for Every Situation</title>
+<br>
+
+   <a href = "index.html">Content</a>
+    <br>
+    <a href = "2index.html">Jewelry</a>
+<br>
+
+<!-- Simple soft serif + system fallback -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#fff7fb;
+    --card:#fff;
+    --accent:#ff9fc7;
+    --accent-2:#ffd7e8;
+    --muted:#8b6b7a;
+    --text:#4a2b38;
+    --shadow: 0 6px 20px rgba(74,43,56,0.08);
+    --radius:18px;
+    --glass: rgba(255,255,255,0.6);
+  }
+
+  /* Reset-ish */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(600px 300px at 10% 10%, rgba(255,223,236,0.25), transparent 12%),
+      linear-gradient(180deg, #fffafc 0%, var(--bg) 100%);
+    color:var(--text);
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:32px;
+  }
+
+  .container{
+    max-width:1100px;
+    margin:0 auto;
+  }
+
+  header{
+    display:flex;
+    gap:20px;
+    align-items:center;
+    margin-bottom:22px;
+  }
+
+  .logo{
+    width:88px;
+    height:88px;
+    border-radius:18px;
+    background: linear-gradient(135deg,var(--accent),var(--accent-2));
+    box-shadow: 0 6px 20px rgba(255,159,199,0.22);
+    display:grid;
+    place-items:center;
+    transform: rotate(-6deg);
+    flex:0 0 88px;
+  }
+  .logo svg{filter: drop-shadow(0 4px 8px rgba(255,159,199,0.15));}
+  h1{
+    margin:0;
+    font-family: "Playfair Display", serif;
+    font-size:28px;
+    color:#3b2130;
+    letter-spacing: -0.02em;
+  }
+  p.lead{
+    margin:6px 0 0 0;
+    color:var(--muted);
+    font-size:14px;
+  }
+
+  .controls{
+    margin-top:14px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+
+  .filters{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+
+  .filter-btn{
+    background:transparent;
+    border:1px solid rgba(74,43,56,0.06);
+    padding:8px 12px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:13px;
+    color:var(--muted);
+    transition:all .18s ease;
+    backdrop-filter: blur(6px);
+  }
+  .filter-btn.active{
+    background: linear-gradient(90deg, rgba(255,159,199,0.12), rgba(255,215,232,0.12));
+    color:var(--text);
+    border-color: rgba(255,159,199,0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(255,159,199,0.08);
+  }
+
+  main{
+    margin-top:22px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:18px;
+  }
+
+  @media (max-width:980px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:640px){
+    .grid{grid-template-columns:1fr}
+    header{flex-direction:column;align-items:flex-start}
+  }
+
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:var(--shadow);
+    border: 1px solid rgba(74,43,56,0.03);
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{
+    transform: translateY(-6px) rotateZ(-0.5deg);
+    box-shadow: 0 18px 40px rgba(74,43,56,0.07);
+  }
+
+  .shoe-illustration{
+    width:100px;
+    min-width:100px;
+    display:grid;
+    place-items:center;
+    padding:10px;
+    border-radius:14px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,245,250,0.9));
+    box-shadow: inset 0 -6px 18px rgba(255,159,199,0.03);
+  }
+
+  .content{
+    flex:1;
+  }
+  h3{
+    margin:0;
+    font-family:"Playfair Display", serif;
+    font-size:18px;
+    color:#2f1622;
+  }
+  .situations{
+    margin:8px 0 10px 0;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .tag{
+    background:var(--accent-2);
+    padding:5px 9px;
+    font-size:12px;
+    color:#6c3847;
+    border-radius:999px;
+    border:1px solid rgba(74,43,56,0.03);
+  }
+
+  .desc{
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:10px;
+  }
+
+  .tips{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+
+  .pill{
+    background: linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,245,250,0.6));
+    border-radius:12px;
+    padding:8px 10px;
+    border:1px dashed rgba(74,43,56,0.04);
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  .meta{
+    display:flex;
+    gap:8px;
+    margin-top:10px;
+    align-items:center;
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  .height{
+    display:inline-flex;
+    gap:6px;
+    align-items:center;
+    background:var(--accent-2);
+    padding:6px 8px;
+    border-radius:999px;
+    color:#6c3847;
+  }
+
+  footer{
+    margin-top:28px;
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  /* little decorative florals */
+  .floral{
+    opacity:0.12;
+    position:fixed;
+    right:12px;
+    bottom:12px;
+    width:240px;
+    pointer-events:none;
+    transform:rotate(-12deg);
+  }
+
+  /* small utilities */
+  .sr-only{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo" aria-hidden="true">
+        <!-- cute shoe icon -->
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3 16c2-1 10-2 13-2 2 0 3 2 3 2s-3 1-6 1c-3 0-10-1-13-1V16z" fill="#fff"/>
+          <path d="M21 10c0-2-3-6-6-6-3 0-6 1-8 3-1 1-1 3-1 3L21 10z" fill="#fff" opacity="0.8"/>
+        </svg>
+      </div>
+
+      <div>
+        <h1>Cottage Pink: How to Style High Heels</h1>
+        <p class="lead">A cozy, pretty guide to matching heel types with real-life situations — business, play dates, picnics, date nights and more. Sweet, neat, and practical.</p>
+
+        <div class="controls" aria-hidden="false">
+          <div class="filters" role="tablist" aria-label="Filter by situation">
+            <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" data-filter="business">Business</button>
+            <button class="filter-btn" data-filter="playdate">Play Date</button>
+            <button class="filter-btn" data-filter="picnic">Picnic</button>
+            <button class="filter-btn" data-filter="date">Date Night</button>
+            <button class="filter-btn" data-filter="formal">Formal</button>
+            <button class="filter-btn" data-filter="everyday">Everyday</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid" id="cards">
+
+        <!-- Card 1: Classic Pumps -->
+        <article class="card" data-places="business,date,formal,everyday">
+          <div class="shoe-illustration" aria-hidden="true">
+            <!-- simple stylized pump -->
+            <svg viewBox="0 0 120 120" width="86" height="86" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ffd7e8"/><stop offset="1" stop-color="#ff9fc7"/></linearGradient></defs>
+              <path d="M14 70 C30 60, 70 58, 92 66 L86 78 C64 72, 32 74,16 84 Z" fill="url(#g1)" stroke="#f3a8c6" stroke-width="2"/>
+              <rect x="72" y="52" width="8" height="24" rx="2" fill="#f3a8c6"/>
+            </svg>
+          </div>
+          <div class="content">
+            <h3>Classic Pumps</h3>
+            <div class="situations">
+              <span class="tag">Business</span>
+              <span class="tag">Date night</span>
+              <span class="tag">Formal</span>
+            </div>
+            <p class="desc">Timeless and clean — pumps instantly elevate suiting or a mid-length dress. Choose matte leather or soft suede in blush, navy or classic black for the office.</p>
+
+            <div class="tips">
+              <span class="pill">Pair with a pencil skirt or tailored trousers</span>
+              <span class="pill">Keep accessories minimal & pearl accents</span>
+            </div>
+            <div class="meta">
+              <div class="height" title="Medium heel (2.5 - 3.5 in)">Height: Medium</div>
+              <div class="pill" style="padding:6px 8px">Pro: Polished</div>
+              <div class="pill" style="padding:6px 8px">Con: Can feel formal</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Block Heels -->
+        <article class="card" data-places="business,playdate,picnic,everyday">
+          <div class="shoe-illustration" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="86" height="86" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="g2"><stop offset="0" stop-color="#fff1f6"/><stop offset="1" stop-color="#ffd7e8"/></linearGradient></defs>
+              <path d="M10 68 C34 56, 70 56, 88 66 L82 80 C58 70, 30 74,12 86 Z" fill="url(#g2)" stroke="#f7c0d6" stroke-width="1.5"/>
+              <rect x="70" y="54" width="12" height="24" rx="2" fill="#f7c0d6"/>
+            </svg>
+          </div>
+          <div class="content">
+            <h3>Block Heels</h3>
+            <div class="situations">
+              <span class="tag">Play Date</span>
+              <span class="tag">Picnic</span>
+              <span class="tag">Everyday</span>
+            </div>
+            <p class="desc">Stable and comfy — block heels are a workhorse: perpendicular enough for grass or cobblestone. Pretty in woven straw or gingham-printed fabric for cottagecore charm.</p>
+
+            <div class="tips">
+              <span class="pill">Wear with midi skirts or cropped trousers</span>
+              <span class="pill">Add a gingham bag for a picnicky vibe</span>
+            </div>
+
+            <div class="meta">
+              <div class="height" title="Low-to-medium (1.5 - 3 in)">Height: Low–Medium</div>
+              <div class="pill">Pro: Comfortable</div>
+              <div class="pill">Con: Bulkier silhouette</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Kitten Heels -->
+        <article class="card" data-places="business,playdate,everyday,date">
+          <div class="shoe-illustration" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="86" height="86" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="g3"><stop offset="0" stop-color="#fff5f9"/><stop offset="1" stop-color="#ffebf4"/></linearGradient></defs>
+              <path d="M12 72 C34 64, 68 62, 86 68 L82 76 C60 68, 30 74,14 82 Z" fill="url(#g3)" stroke="#f6c9dc" stroke-width="1.4"/>
+              <rect x="72" y="58" width="6" height="20" rx="2" fill="#f6c9dc"/>
+            </svg>
+          </div>
+          <div class="content">
+            <h3>Kitten Heels</h3>
+            <div class="situations">
+              <span class="tag">Business</span>
+              <span class="tag">Play Date</span>
+              <span class="tag">Everyday</span>
+            </div>
+            <p class="desc">Cute, dainty, and easy to walk in — ideal when you want a hint of elevation without drama. Soft pastels and matte finishes keep them cottage-friendly.</p>
+
+            <div class="tips">
+              <span class="pill">Great with wide-leg denim or sundresses</span>
+              <span class="pill">Add a tiny bow for sweetness</span>
+            </div>
+
+            <div class="meta">
+              <div class="height" title="Low (1 - 1.75 in)">Height: Low</div>
+              <div class="pill">Pro: Subtle</div>
+              <div class="pill">Con: Less formal</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Wedge Heels -->
+        <article class="card" data-places="picnic,playdate,everyday">
+          <div class="shoe-illustration" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="86" height="86" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="g4"><stop offset="0" stop-color="#fff6f8"/><stop offset="1" stop-color="#ffe0ee"/></linearGradient></defs>
+              <path d="M14 70 C36 60, 80 60, 94 66 L92 78 C70 74, 36 78,18 86 Z" fill="url(#g4)" stroke="#f6c1d8" stroke-width="1.8"/>
+              <rect x="22" y="82" width="56" height="10" rx="2" fill="#f8d3e3"/>
+            </svg>
+          </div>
+          <div class="content">
+            <h3>Wedge Heels</h3>
+            <div class="situations">
+              <span class="tag">Picnic</span>
+              <span class="tag">Play Date</span>
+            </div>
+            <p class="desc">Wedges distribute weight across the foot — great for lawn seating or long strolls. Espadrille detailing turns them cottage-cute instantly.</p>
+
+            <div class="tips">
+              <span class="pill">Pair with flowy maxi or linen shorts</span>
+              <span class="pill">Try straw textures or braided rope trim</span>
+            </div>
+
+            <div class="meta">
+              <div class="height">Height: Medium</div>
+              <div class="pill">Pro: Stable</div>
+              <div class="pill">Con: Heavy in hot weather</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5: Stiletto -->
+        <article class="card" data-places="date,formal">
+          <div class="shoe-illustration" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="86" height="86" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="g5"><stop offset="0" stop-color="#fff0f6"/><stop offset="1" stop-color="#ffcee0"/></linearGradient></defs>
+              <path d="M10 66 C30 54, 70 54, 90 64 L84 78 C64 66, 34 74,12 84 Z" fill="url(#g5)" stroke="#f3abc6" stroke-width="1.6"/>
+              <rect x="78" y="46" width="6" height="30" rx="1" fill="#f3abc6"/>
+            </svg>
+          </div>
+          <div class="content">
+            <h3>Stilettos</h3>
+            <div class="situations">
+              <span class="tag">Date Night</span>
+              <span class="tag">Formal</span>
+            </div>
+            <p class="desc">Dramatic and elongating — stilettos are for statement moments. Satin, patent leather or embellished straps bring glam to candlelit dinners.</p>
+
+            <div class="tips">
+              <span class="pill">Balance with a midi slip or tailored jumpsuit</span>
+              <span class="pill">Consider heel caps for traction</span>
+            </div>
+
+            <div class="meta">
+              <div class="height">Height: High</div>
+              <div class="pill">Pro: Chic</div>
+              <div class="pill">Con: Not for long walks</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6: Platform Heels -->
+        <article class="card" data-places="date,everyday,playdate">
+          <div class="shoe-illustration" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="86" height="86" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="g6"><stop offset="0" stop-color="#fff9fb"/><stop offset="1" stop-color="#ffeaf2"/></linearGradient></defs>
+              <path d="M12 68 C34 58, 78 58, 96 66 L88 82 C64 74, 34 78,14 86 Z" fill="url(#g6)" stroke="#f4d3e3" stroke-width="1.6"/>
+              <rect x="16" y="80" width="70" height="10" rx="2" fill="#f4d3e3"/>
+            </svg>
+          </div>
+          <div class="content">
+            <h3>Platform Heels</h3>
+            <div class="situations">
+              <span class="tag">Date Night</span>
+              <span class="tag">Play Date</span>
+              <span class="tag">Everyday</span>
+            </div>
+            <p class="desc">Platforms make high heels wearable by reducing the relative incline of the foot — playful and retro. Try low-platform espadrilles for a daytime spin.</p>
+
+            <div class="tips">
+              <span class="pill">Great with a flared dress or cropped jeans</span>
+              <span class="pill">Chunky straps = extra comfort</span>
+            </div>
+
+            <div class="meta">
+              <div class="height">Height: Medium–High</div>
+              <div class="pill">Pro: Bold</div>
+              <div class="pill">Con: Can be heavy</div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <footer>
+      <p>Tip: For cottage-core polish, choose fabrics like linen, woven raffia, suede and soft leathers in blush, cream, navy, and warm neutrals. Happy styling!</p>
+    </footer>
+  </div>
+
+  <!-- decorative vector -->
+  <svg class="floral" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g fill="#ffd7e8">
+      <circle cx="40" cy="40" r="20"/>
+      <circle cx="70" cy="30" r="12"/>
+      <circle cx="120" cy="45" r="26"/>
+      <circle cx="320" cy="150" r="38"/>
+    </g>
+  </svg>
+
+<script>
+  // Simple filter system
+  (function(){
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = Array.from(document.querySelectorAll('#cards > .card'));
+
+    function setFilter(filter){
+      buttons.forEach(b=>{
+        const active = b.dataset.filter === filter;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      if(filter === 'all'){
+        cards.forEach(c => c.style.display = '');
+      } else {
+        cards.forEach(c => {
+          const places = c.dataset.places.split(',');
+          c.style.display = places.includes(filter) ? '' : 'none';
+        });
+      }
+    }
+
+    buttons.forEach(b=>{
+      b.addEventListener('click', () => setFilter(b.dataset.filter));
+    });
+
+    // keyboard friendly: use arrow keys to move focus between filters
+    const tablist = document.querySelector('.filters');
+    tablist.addEventListener('keydown', (e)=>{
+      const keys = ['ArrowLeft','ArrowRight'];
+      if(!keys.includes(e.key)) return;
+      const focusable = Array.from(tablist.querySelectorAll('.filter-btn'));
+      const idx = focusable.indexOf(document.activeElement);
+      if(idx === -1) return;
+      const next = e.key === 'ArrowRight' ? (idx+1)%focusable.length : (idx-1+focusable.length)%focusable.length;
+      focusable[next].focus();
+      e.preventDefault();
+    });
+
+    // initial
+    setFilter('all');
+  })();
+</script>
+</body>
+</html>
+
+
+
+
+

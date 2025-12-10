@@ -1,0 +1,96 @@
+body{
+    background-color: rgb(242, 158, 158);
+}
+
+h1{
+    color:deeppink;
+    text-align: center;
+    font-weight: bold;
+}
+#top{
+    color:deeppink;
+}
+h2{
+    color: hotpink;
+    text-align: left;
+    font-style: italic;
+    text-decoration: underline;
+}
+h3{
+    color: hotpink;
+    text-align: left;
+    font-style: italic;
+    text-decoration: underline;
+}
+
+
+h4{
+    color: hotpink;
+    text-align: left;
+    font-style: italic;
+    text-decoration: underline;
+}
+
+
+h5{
+    color: hotpink;
+    text-align: left;
+    font-style: italic;
+    text-decoration: underline;
+}
+
+
+h6{
+    color: hotpink;
+    text-align: left;
+    font-style: italic;
+    text-decoration: underline;
+}
+p{
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+.common{
+    background-color: rgb(255, 197, 197);
+    border: 2px solid white;
+    position: absolute;
+}
+
+.header{
+    top: 5px;
+    left: 15px;
+    right: 25px;
+    height: 100px;
+}
+
+.left{
+    top: 115px;
+    left: 15px;
+    width: 100px;
+    bottom: 40px;
+    
+}
+
+.right{
+    top: 115px;
+    right: 15px;
+    width: 100px;
+    bottom: 40px;
+    
+}
+
+.main{
+    top: 115px;
+    left: 130px;
+    right: 140px;
+    height: fit-content;
+}
+
+.footer{
+bottom: 5px;
+height: 25px;
+left: 15px;
+right: 25px;
+position: fixed;
+z-index: 1;
+}
